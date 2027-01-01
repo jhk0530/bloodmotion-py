@@ -1,0 +1,104 @@
+# bloodmotion (Python)
+
+A zero-dependency Python interface and fluent HTML/GSAP/`matplotlib` film builder for the [**bloodmotion**](https://github.com/bikinmotion/bloodmotion) HTML-to-Video CLI engine.
+
+## Installation
+
+```bash
+pip install -e ~/Documents/bloodmotion-py
+```
+
+Install the native `bloodmotion` CLI binary if needed (macOS / Linux):
+
+```python
+import bloodmotion as bm
+
+bm.install()
+print(bm.doctor())
+```
+
+> Requires `ffmpeg` on `PATH` (e.g. `brew install ffmpeg` on macOS).
+
+## Quick Start
+
+```python
+import bloodmotion as bm
+
+film = (
+    bm.Film(width=1920, height=1080, fps=60, accent="#FF5C70")
+    .add_scene(
+        eyebrow="01 / INTRO",
+        title="HTML to Video in Python",
+        subtitle="Zero browser, zero Puppeteer — deterministic 60fps rendering.",
+        duration=4.0,
+    )
+    .add_scene(
+        eyebrow="02 / WORKFLOW",
+        title="Check, Snapshot, Render",
+        subtitle="Validate layout & WCAG contrast before encoding.",
+        duration=4.0,
+        layout="left",
+    )
+)
+
+film_dir = film.write("my_film")
+print(bm.check(film_dir))
+print(bm.snapshot(film_dir, review=True))
+print(bm.render(film_dir, output="hello_py.mp4", quality="high", fps=60))
+```
+
+## Embedding `matplotlib` Figures
+
+```python
+import matplotlib.pyplot as plt
+import bloodmotion as bm
+
+fig, ax = plt.subplots(figsize=(9, 4.5), facecolor="#111622")
+ax.set_facecolor("#111622")
+ax.plot([1, 2, 3, 4, 5], [10, 18, 25, 39, 54], color="#38BDF8", linewidth=3)
+ax.tick_params(colors="#B0C0D6")
+
+(
+    bm.Film(fps=60)
+    .add_plot(fig, eyebrow="01 / METRICS", title="Quarterly Growth", duration=5.0)
+    .render("growth.mp4", quality="high")
+)
+```
+
+## Batch Rendering from `list[dict]` or `pandas.DataFrame`
+
+```python
+import bloodmotion as bm
+
+rows = [
+    {"name": "q1", "title": "Q1 Summary", "delta": "+14.2%"},
+    {"name": "q2", "title": "Q2 Summary", "delta": "+21.8%"},
+]
+
+bm.render("template_film/", output="out/{name}.mp4", batch=rows, quality="high")
+```
+
+## Google Colab Quick Start
+
+Run `bm.setup_colab()` once per Colab runtime to install `bloodmotion`, configure `PATH`, and ensure `ffmpeg` is available. Both `SnapshotResult` and `RenderResult` implement `_repr_html_()` so snapshots and MP4/GIF players display inline automatically:
+
+```python
+import bloodmotion as bm
+
+bm.setup_colab()
+
+res = (
+    bm.Film(fps=60, accent="#FF5C70")
+    .add_scene("Hello Colab", eyebrow="01 / DEMO", subtitle="Rendered without Chrome or GPU", duration=4.0)
+    .render("/content/demo.mp4", quality="high")
+)
+
+res            # Plays MP4 inline via base64 <video>
+res.download() # Triggers browser download in Colab
+```
+
+See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete Colab notebook.
+
+## License
+
+Apache License 2.0
