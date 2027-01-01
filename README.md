@@ -86,18 +86,16 @@ Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically 
 
 ```python
 import pandas as pd
-import bloodmotion as bm
 
 film = bm.Film()
 film.add_scene(title="{{title}}", subtitle="Growth: {{delta}}")
 
-df = pd.DataFrame(
-    [("q1", "Q1 Summary", "+14.2%"), ("q2", "Q2 Summary", "+21.8%")],
-    columns=["name", "title", "delta"],
-)
+df = pd.DataFrame([
+    {"name": "q1", "title": "Q1 Summary", "delta": "+14.2%"},
+    {"name": "q2", "title": "Q2 Summary", "delta": "+21.8%"},
+])
 
-film.render("out", batch=df)
-# Produces: out/q1.mp4, out/q2.mp4, out/manifest.json
+film.render(batch=df)  # Produces out/q1.mp4, out/q2.mp4
 ```
 
 ## API Overview

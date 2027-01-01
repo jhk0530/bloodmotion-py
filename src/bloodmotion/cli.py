@@ -276,6 +276,8 @@ def render(
     batch_records: list[dict[str, Any]] | None = None
     if batch is not None:
         batch_arg, tmp_batch, batch_records = _serialize_batch(batch)
+        if out_str == "film.mp4":
+            out_str = "out"
         # Allow passing a plain directory like output="out" without "{name}.mp4"
         if "{" not in out_str and not Path(out_str).suffix:
             ext = "png" if format == "png-sequence" else format
