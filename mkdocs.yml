@@ -6,6 +6,8 @@ repo_name: jhk0530/bloodmotion-py
 
 theme:
   name: material
+  logo: assets/logo.png
+  favicon: assets/logo.png
   palette:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate

@@ -1,4 +1,4 @@
-# bloodmotion
+# bloodmotion <img src="assets/logo.png" align="right" width="110" alt="bloodmotion logo" />
 
 A zero-dependency Python interface and fluent HTML/GSAP/`matplotlib` film builder for the [**bloodmotion**](https://github.com/bikinmotion/bloodmotion) HTML-to-Video CLI engine.
 

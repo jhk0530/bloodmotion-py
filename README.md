@@ -1,4 +1,4 @@
-# bloodmotion
+# bloodmotion <img src="assets/logo.png" align="right" width="110" alt="bloodmotion logo" />
 
 [![PyPI version](https://img.shields.io/pypi/v/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
 [![Python versions](https://img.shields.io/pypi/pyversions/bloodmotion.svg?cacheSeconds=3600)](https://pypi.org/project/bloodmotion/)
