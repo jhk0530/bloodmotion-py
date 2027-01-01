@@ -72,23 +72,37 @@ print(bm.render(film_dir, output="hello_py.mp4", quality="high", fps=60))
 <summary>How this works (step-by-step)</summary>
 
 1. **Compose the film (`bm.Film`, `.add_scene`)**: Defines a `1920×1080`, `60fps` dark canvas with accent color `#FF5C70`, then chains two 4-second scenes (`0–4s` centered, `4–8s` left-aligned). Each `eyebrow`, `title`, and `subtitle` gets automatic staggered GSAP entrance and exit animations.
+
 2. **Generate an offline folder (`film.write("my_film")`)**: Writes `my_film/index.html` (with a paused deterministic `window.__timelines = { main: tl }`) and copies the bundled local `gsap.min.js` so zero network requests are needed.
+
 3. **Validate & inspect (`bm.check`, `bm.snapshot`)**: Runs `bloodmotion check --json` to verify syntax, layout overflow, and WCAG contrast, then extracts beat/seam review contact sheets (`review-beats.jpg`, `review-seam-*.jpg`) before encoding.
+
 4. **Render (`bm.render`)**: Encodes `my_film/` to an 8-second `1080p60` MP4 (`hello_py.mp4`). Switch to `quality="draft"` for faster iteration while editing.
 
 </details>
 
-## Google Colab Quick Start [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jhk0530/bloodmotion-py/blob/main/examples/colab_quickstart.ipynb)
+## Google Colab Quick Start 
 
-Run `!pip install -q bloodmotion` and `bm.setup_colab()` once per Colab runtime to install the native `bloodmotion` CLI, configure `PATH`, and ensure `ffmpeg` is available. Both `SnapshotResult` and `RenderResult` implement `_repr_html_()` so review sheets and MP4/GIF players render inline automatically:
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jhk0530/bloodmotion-py/blob/main/examples/colab_quickstart.ipynb)
+
+### 1. Install
+Run `!pip install -q bloodmotion` to install `bloodmotion` module. 
+
+```bash
+!pip install -q bloodmotion # Quietly install
+```
+
+After install bloodmotion, run `bm.setup_colab()` once per Colab runtime to install the native `bloodmotion` CLI, configure `PATH`, and ensure `ffmpeg` is available.
 
 ```python
-!pip install -q bloodmotion
-
 import bloodmotion as bm
 
 bm.setup_colab()
+```
 
+### 2. Make film
+
+```python
 film_dir = (
     bm.Film(fps=60, accent="#FF5C70")
     .add_scene(
@@ -103,6 +117,8 @@ film_dir = (
 bm.snapshot(film_dir, review=True)  # Displays contact sheets inline
 ```
 
+### 3. Render
+
 ```python
 res = bm.render(film_dir, output="/content/demo.mp4", quality="high", fps=60)
 res            # Plays MP4 inline via base64 <video>
@@ -111,7 +127,7 @@ res.download() # Triggers browser download in Colab
 
 See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook.
 
-## Embedding `matplotlib` Figures
+## Embedding `matplotlib` figures in film
 
 ```python
 import matplotlib.pyplot as plt
@@ -128,6 +144,8 @@ ax.tick_params(colors="#B0C0D6")
     .render("growth.mp4", quality="high")
 )
 ```
+
+![Matplotlib figure rendered with bloodmotion](matplotlib.png)
 
 ## Batch Rendering from `list[dict]` or `pandas.DataFrame`
 
