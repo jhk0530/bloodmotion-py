@@ -102,19 +102,9 @@ df = pd.DataFrame([
 film.render(batch=df)  # Produces out/q1.mp4, out/q2.mp4
 ```
 
-| `q1.mp4` | `q2.mp4` |
+| |  |
 |---|---|
 | ![Q1 Summary preview](assets/q1.gif) | ![Q2 Summary preview](assets/q2.gif) |
-| [assets/q1.mp4](assets/q1.mp4) | [assets/q2.mp4](assets/q2.mp4) |
-
-## API Overview
-
-| Category | Functions / Classes |
-|---|---|
-| **Binary & Setup** | `find_bloodmotion()`, `available()`, `version()`, `doctor()`, `install()` |
-| **CLI Wrappers** | `check()`, `snapshot()`, `render()` |
-| **Film Builder** | `Film`, `Film.add_scene()`, `Film.add_plot()`, `Film.add_audio()`, `Film.write()` |
-| **Colab & Jupyter** | `setup_colab()`, `in_colab()`, `in_notebook()`, `display_video()`, `display_snapshots()`, `download()` |
 
 ## License
 
