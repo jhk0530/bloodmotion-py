@@ -35,7 +35,7 @@ bm.setup_colab()
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jhk0530/bloodmotion-py/blob/main/examples/colab_quickstart.ipynb)
 
-See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook.
+See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook, or share [SKILL.md](SKILL.md) with an AI assistant (ChatGPT, Claude, Gemini) to generate ready-to-run Colab video code from plain language.
 
 ```python
 film = bm.Film()
