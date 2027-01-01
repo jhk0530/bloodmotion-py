@@ -5,8 +5,11 @@ dist/
 build/
 .venv/
 .pytest_cache/
+.DS_Store
 *.mp4
 *.webm
 *.mov
 *.gif
+!assets/*.mp4
+!assets/*.gif
 .hyperframes/

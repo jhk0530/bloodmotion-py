@@ -14,7 +14,7 @@ Build deterministic 1080p60 MP4, WebM, MOV, or GIF videos directly from Python o
 pip install bloodmotion
 ```
 
-### Installing the Native CLI 
+Install `bloodmotion` from `pip`, then install the `bloodmotion` native CLI 
 
 ```python
 import bloodmotion as bm
@@ -27,86 +27,37 @@ print(bm.doctor())
 bm.setup_colab() 
 ```
 
-
 ## Quick Start
 
-```python
-import bloodmotion as bm
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jhk0530/bloodmotion-py/blob/main/examples/colab_quickstart.ipynb)
 
+See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook.
+
+```python
 film = bm.Film()
-film.add_scene(title="HTML to Video in Python", subtitle="No Chrome, no GPU.")
-film.add_scene(title="Check, Snapshot, Render", subtitle="Deterministic GSAP motion.")
+film.add_scene(
+    title = "HTML to Video in Python", 
+    subtitle = "No Chrome, no GPU."
+)
+film.add_scene(
+    title = "Check, Snapshot, Render", 
+    subtitle = "Deterministic GSAP motion."
+)
 
 film.render("hello.mp4")
 ```
 
-<details>
-<summary>Defaults & optional QA workflow (<code>check</code>, <code>snapshot</code>)</summary>
+![Quick Start preview](assets/hello.gif)
 
-- `bm.Film()` defaults to `1920×1080`, `30fps`, dark background (`#0B0D12`), accent (`#38BDF8`), and `4.0s` per scene.
-- `film.render()` automatically writes to a temporary folder and encodes `"film.mp4"` at `quality="standard"`.
-- To save the HTML folder and inspect before rendering:
+*Full 1080p MP4: [assets/hello.mp4](assets/hello.mp4)*
 
-```python
-film_dir = film.write("my_film")
-print(bm.check(film_dir))                 # Check layout & WCAG contrast
-print(bm.snapshot(film_dir, review=True)) # Extract beat/seam contact sheets
-bm.render(film_dir, output="hello.mp4", quality="high", fps=60)
-```
 
-</details>
-
-## Google Colab Quick Start 
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jhk0530/bloodmotion-py/blob/main/examples/colab_quickstart.ipynb)
-
-### 1. Install
-Run `!pip install -q bloodmotion` to install `bloodmotion` module. 
-
-```bash
-!pip install -q bloodmotion # Quietly install
-```
-
-After install bloodmotion, run `bm.setup_colab()` once per Colab runtime to install the native `bloodmotion` CLI, configure `PATH`, and ensure `ffmpeg` is available.
-
-```python
-import bloodmotion as bm
-
-bm.setup_colab()
-```
-
-### 2. Make film
-
-```python
-film_dir = (
-    bm.Film(fps=60, accent="#FF5C70")
-    .add_scene(
-        "Hello Colab",
-        eyebrow="01 / DEMO",
-        subtitle="Rendered natively without Chrome or a GPU.",
-        duration=4.0,
-    )
-    .write("/content/my_film")
-)
-
-bm.snapshot(film_dir, review=True)  # Displays contact sheets inline
-```
-
-### 3. Render
-
-```python
-res = bm.render(film_dir, output="/content/demo.mp4", quality="high", fps=60)
-res            # Plays MP4 inline via base64 <video>
-res.download() # Triggers browser download in Colab
-```
-
-See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook.
 
 ## Embedding `matplotlib` Figures in a Film
 
 Suppose you have a `matplotlib` figure like the one below and want to animate it into a video scene:
 
-![Matplotlib figure rendered with bloodmotion](matplotlib.png)
+![Matplotlib figure rendered with bloodmotion](assets/matplotlib.png)
 
 <details>
 <summary>Show <code>matplotlib</code> figure code</summary>
