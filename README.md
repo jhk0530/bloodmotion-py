@@ -127,16 +127,30 @@ res.download() # Triggers browser download in Colab
 
 See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook.
 
-## Embedding `matplotlib` figures in film
+## Embedding `matplotlib` Figures in a Film
+
+Suppose you have a `matplotlib` figure like the one below and want to animate it into a video scene:
+
+![Matplotlib figure rendered with bloodmotion](matplotlib.png)
+
+<details>
+<summary>Show <code>matplotlib</code> figure code</summary>
 
 ```python
 import matplotlib.pyplot as plt
-import bloodmotion as bm
 
 fig, ax = plt.subplots(figsize=(9, 4.5), facecolor="#111622")
 ax.set_facecolor("#111622")
 ax.plot([1, 2, 3, 4, 5], [10, 18, 25, 39, 54], color="#38BDF8", linewidth=3)
 ax.tick_params(colors="#B0C0D6")
+```
+
+</details>
+
+Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically exports it as a crisp retina PNG and animates it into the scene:
+
+```python
+import bloodmotion as bm
 
 (
     bm.Film(fps=60)
@@ -145,7 +159,6 @@ ax.tick_params(colors="#B0C0D6")
 )
 ```
 
-![Matplotlib figure rendered with bloodmotion](matplotlib.png)
 
 ## Batch Rendering from `list[dict]` or `pandas.DataFrame`
 
