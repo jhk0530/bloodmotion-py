@@ -2,7 +2,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
 [![Python versions](https://img.shields.io/pypi/pyversions/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A zero-dependency Python interface and fluent HTML/GSAP/`matplotlib` film builder for the [**bloodmotion**](https://github.com/bikinmotion/bloodmotion) HTML-to-Video CLI engine.
 
@@ -147,6 +147,8 @@ ax.tick_params(colors="#B0C0D6")
 
 </details>
 
+</br>
+
 Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically exports it as a crisp retina PNG and animates it into the scene:
 
 ```python
@@ -184,4 +186,6 @@ bm.render("template_film/", output="out/{name}.mp4", batch=rows, quality="high")
 
 ## License
 
-Apache License 2.0
+MIT License — see [LICENSE](LICENSE).
+
+*(Note: Bundled `gsap.min.js` is distributed under the [GSAP Standard License](https://gsap.com/licensing/).)*
