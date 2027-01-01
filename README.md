@@ -14,14 +14,11 @@ Build deterministic 1080p60 MP4, WebM, MOV, or GIF videos directly from Python o
 pip install bloodmotion
 ```
 
-Optional extras:
+### Installing the Native CLI (`install()` vs. `setup_colab()`)
 
-```bash
-# With matplotlib plot support and pandas DataFrame batching
-pip install "bloodmotion[plots,batch]"
-```
+Choose the setup helper that matches your environment:
 
-Install the native `bloodmotion` CLI binary (macOS / Linux):
+- **Local macOS / Linux** — installs the `bloodmotion` CLI binary only (assumes `ffmpeg` is installed separately, e.g. `brew install ffmpeg`):
 
 ```python
 import bloodmotion as bm
@@ -30,7 +27,20 @@ bm.install()
 print(bm.doctor())
 ```
 
-> Requires `ffmpeg` on `PATH` (e.g. `brew install ffmpeg` on macOS, or `bm.setup_colab()` in Google Colab).
+- **Google Colab / Cloud Linux Notebooks** — wraps `bm.install()` and `bm.doctor()`, automatically adds `~/.local/bin` to the active session `PATH`, and installs `ffmpeg` via `apt-get` if missing:
+
+```python
+import bloodmotion as bm
+
+bm.setup_colab()
+```
+
+| Feature | `bm.install()` + `bm.doctor()` (Local) | `bm.setup_colab()` (Colab / Cloud Linux) |
+|---|---|---|
+| Install `bloodmotion` CLI | Yes | Yes (calls `bm.install()`) |
+| Add `~/.local/bin` to active session `PATH` | No | **Yes** (no shell restart needed) |
+| Auto-install `ffmpeg` via `apt-get` if missing | No (install manually) | **Yes** |
+| Run & print `bm.doctor()` diagnostics | Manual (`print(bm.doctor())`) | **Yes** (automatic) |
 
 ## Quick Start
 
