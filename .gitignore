@@ -13,3 +13,5 @@ build/
 !assets/*.mp4
 !assets/*.gif
 .hyperframes/
+site/
+docs/assets/
