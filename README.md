@@ -82,6 +82,10 @@ Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically 
 )
 ```
 
+![Quarterly Growth matplotlib film preview](assets/growth.gif)
+
+*Full 1080p MP4: [assets/growth.mp4](assets/growth.mp4)*
+
 ## Batch Rendering from `list[dict]` or `pandas.DataFrame`
 
 ```python
