@@ -18,7 +18,7 @@ pip install bloodmotion
 
 Choose the setup helper that matches your environment:
 
-- **Local macOS / Linux** — installs the `bloodmotion` CLI binary only (assumes `ffmpeg` is installed separately, e.g. `brew install ffmpeg`):
+**Local macOS / Linux** 
 
 ```python
 import bloodmotion as bm
@@ -27,7 +27,9 @@ bm.install()
 print(bm.doctor())
 ```
 
-- **Google Colab / Cloud Linux Notebooks** — wraps `bm.install()` and `bm.doctor()`, automatically adds `~/.local/bin` to the active session `PATH`, and installs `ffmpeg` via `apt-get` if missing:
+- installs the `bloodmotion` CLI binary only (assumes `ffmpeg` is installed separately, e.g. `brew install ffmpeg`)
+
+**Google Colab** 
 
 ```python
 import bloodmotion as bm
@@ -35,12 +37,8 @@ import bloodmotion as bm
 bm.setup_colab()
 ```
 
-| Feature | `bm.install()` + `bm.doctor()` (Local) | `bm.setup_colab()` (Colab / Cloud Linux) |
-|---|---|---|
-| Install `bloodmotion` CLI | Yes | Yes (calls `bm.install()`) |
-| Add `~/.local/bin` to active session `PATH` | No | **Yes** (no shell restart needed) |
-| Auto-install `ffmpeg` via `apt-get` if missing | No (install manually) | **Yes** |
-| Run & print `bm.doctor()` diagnostics | Manual (`print(bm.doctor())`) | **Yes** (automatic) |
+— wraps `bm.install()` and `bm.doctor()`, automatically adds `~/.local/bin` to the active session `PATH`, and installs `ffmpeg` via `apt-get` if missing.
+
 
 ## Quick Start
 
@@ -69,6 +67,16 @@ print(bm.check(film_dir))
 print(bm.snapshot(film_dir, review=True))
 print(bm.render(film_dir, output="hello_py.mp4", quality="high", fps=60))
 ```
+
+<details>
+<summary>How this works (step-by-step)</summary>
+
+1. **Compose the film (`bm.Film`, `.add_scene`)**: Defines a `1920×1080`, `60fps` dark canvas with accent color `#FF5C70`, then chains two 4-second scenes (`0–4s` centered, `4–8s` left-aligned). Each `eyebrow`, `title`, and `subtitle` gets automatic staggered GSAP entrance and exit animations.
+2. **Generate an offline folder (`film.write("my_film")`)**: Writes `my_film/index.html` (with a paused deterministic `window.__timelines = { main: tl }`) and copies the bundled local `gsap.min.js` so zero network requests are needed.
+3. **Validate & inspect (`bm.check`, `bm.snapshot`)**: Runs `bloodmotion check --json` to verify syntax, layout overflow, and WCAG contrast, then extracts beat/seam review contact sheets (`review-beats.jpg`, `review-seam-*.jpg`) before encoding.
+4. **Render (`bm.render`)**: Encodes `my_film/` to an 8-second `1080p60` MP4 (`hello_py.mp4`). Switch to `quality="draft"` for faster iteration while editing.
+
+</details>
 
 ## Google Colab Quick Start
 
