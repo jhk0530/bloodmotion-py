@@ -216,13 +216,13 @@ def snapshot(
     )
 
 
-def _serialize_batch(batch: Any) -> tuple[str, Path | None]:
+def _serialize_batch(batch: Any) -> tuple[str, Path | None, list[dict[str, Any]] | None]:
     """Accept a JSON file path, list of dicts, or pandas DataFrame."""
     if isinstance(batch, (str, Path)):
         p = Path(batch).expanduser().resolve()
         if not p.is_file():
             raise FileNotFoundError(f"Batch JSON file not found: {p}")
-        return str(p), None
+        return str(p), None, None
 
     # Duck-type pandas DataFrame without requiring pandas at import time
     if hasattr(batch, "to_dict") and callable(batch.to_dict):
@@ -246,7 +246,7 @@ def _serialize_batch(batch: Any) -> tuple[str, Path | None]:
     finally:
         tmp.close()
     tmp_path = Path(tmp.name)
-    return str(tmp_path), tmp_path
+    return str(tmp_path), tmp_path, records
 
 
 def render(
@@ -270,6 +270,24 @@ def render(
     """Render a bloodmotion film to MP4, WebM, MOV, GIF, or PNG sequence."""
     film_path = _resolve_film_path(path)
     out_str = str(output)
+
+    tmp_batch: Path | None = None
+    batch_arg: str | None = None
+    batch_records: list[dict[str, Any]] | None = None
+    if batch is not None:
+        batch_arg, tmp_batch, batch_records = _serialize_batch(batch)
+        # Allow passing a plain directory like output="out" without "{name}.mp4"
+        if "{" not in out_str and not Path(out_str).suffix:
+            ext = "png" if format == "png-sequence" else format
+            key = "name"
+            if batch_records and isinstance(batch_records[0], Mapping) and "name" not in batch_records[0]:
+                key = str(next(iter(batch_records[0].keys()), "name"))
+            out_str = f"{out_str.rstrip('/')}/{{{key}}}.{ext}"
+
+    parent_dir = Path(out_str).parent
+    if str(parent_dir) not in ("", ".") and "{" not in str(parent_dir):
+        parent_dir.mkdir(parents=True, exist_ok=True)
+
     args = [
         "render",
         str(film_path),
@@ -291,10 +309,7 @@ def render(
         args.extend(["--end", str(end)])
     if variables is not None:
         args.extend(["--variables", json.dumps(dict(variables), ensure_ascii=False)])
-
-    tmp_batch: Path | None = None
-    if batch is not None:
-        batch_arg, tmp_batch = _serialize_batch(batch)
+    if batch_arg is not None:
         args.extend(["--batch", batch_arg])
 
     if workers is not None:

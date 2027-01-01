@@ -71,9 +71,10 @@ class TestBloodmotion(unittest.TestCase):
             self.assertIn("window.__timelines = { main: tl };", html)
 
     def test_serialize_batch_dataframe_and_list(self) -> None:
-        path_str, tmp_path = _serialize_batch(FakeDataFrame())
+        path_str, tmp_path, records = _serialize_batch(FakeDataFrame())
         try:
             self.assertIsNotNone(tmp_path)
+            self.assertEqual(len(records or []), 2)
             data = json.loads(Path(path_str).read_text(encoding="utf-8"))
             self.assertEqual(len(data), 2)
             self.assertEqual(data[0]["title"], "Alpha")
@@ -81,7 +82,7 @@ class TestBloodmotion(unittest.TestCase):
             if tmp_path is not None:
                 tmp_path.unlink(missing_ok=True)
 
-        path_str2, tmp_path2 = _serialize_batch([{"name": "x"}])
+        path_str2, tmp_path2, _ = _serialize_batch([{"name": "x"}])
         try:
             data2 = json.loads(Path(path_str2).read_text(encoding="utf-8"))
             self.assertEqual(data2, [{"name": "x"}])

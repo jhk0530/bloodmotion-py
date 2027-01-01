@@ -163,7 +163,7 @@ Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically 
 ## Batch Rendering from `list[dict]` or `pandas.DataFrame`
 
 ```python
-from pathlib import Path
+import pandas as pd
 import bloodmotion as bm
 
 # 1. Create a reusable template film with {{variable}} placeholders
@@ -178,20 +178,17 @@ template_dir = (
     .write("template_film")
 )
 
-# 2. Render one MP4 per row from a list[dict] ...
-rows = [
-    {"name": "q1", "title": "Q1 Summary", "delta": "+14.2%"},
-    {"name": "q2", "title": "Q2 Summary", "delta": "+21.8%"},
-]
+# 2. Render one MP4 per row directly into "out/" (auto-creates folder & uses `name` column)
+df = pd.DataFrame(
+    [
+        ("q1", "Q1 Summary", "+14.2%"),
+        ("q2", "Q2 Summary", "+21.8%"),
+    ],
+    columns=["name", "title", "delta"],
+)
 
-Path("out").mkdir(exist_ok=True)
-bm.render(template_dir, output="out/{name}.mp4", batch=rows, quality="high")
-
-# ... or directly from a pandas DataFrame
-import pandas as pd
-
-df = pd.DataFrame(rows)
-bm.render(template_dir, output="out/{name}.mp4", batch=df, quality="high")
+bm.render(template_dir, output="out", batch=df, quality="high")
+# Produces: out/q1.mp4, out/q2.mp4, out/manifest.json
 ```
 
 ## API Overview
