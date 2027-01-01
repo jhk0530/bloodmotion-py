@@ -1,7 +1,7 @@
 # bloodmotion
 
 [![PyPI version](https://img.shields.io/pypi/v/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
-[![Python versions](https://img.shields.io/pypi/pyversions/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
+[![Python versions](https://img.shields.io/pypi/pyversions/bloodmotion.svg?cacheSeconds=3600)](https://pypi.org/project/bloodmotion/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A zero-dependency Python interface and fluent HTML/GSAP/`matplotlib` film builder for the [**bloodmotion**](https://github.com/bikinmotion/bloodmotion) HTML-to-Video CLI engine.
@@ -97,6 +97,11 @@ df = pd.DataFrame([
 
 film.render(batch=df)  # Produces out/q1.mp4, out/q2.mp4
 ```
+
+| `q1.mp4` | `q2.mp4` |
+|---|---|
+| ![Q1 Summary preview](assets/q1.gif) | ![Q2 Summary preview](assets/q2.gif) |
+| [assets/q1.mp4](assets/q1.mp4) | [assets/q2.mp4](assets/q2.mp4) |
 
 ## API Overview
 
