@@ -4,6 +4,10 @@ A zero-dependency Python interface and fluent HTML/GSAP/`matplotlib` film builde
 
 Build deterministic 1080p60 MP4, WebM, MOV, or GIF videos directly from Python or Google Colab — **without Chrome, Puppeteer, or a GPU**.
 
+![bloodmotion-py intro](assets/bloodmotion_py_intro.gif)
+
+*Full 1080p60 MP4 with audio: [assets/bloodmotion_py_intro.mp4](assets/bloodmotion_py_intro.mp4)*
+
 ## Installation
 
 ```bash
