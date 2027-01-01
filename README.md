@@ -14,30 +14,18 @@ Build deterministic 1080p60 MP4, WebM, MOV, or GIF videos directly from Python o
 pip install bloodmotion
 ```
 
-### Installing the Native CLI (`install()` vs. `setup_colab()`)
-
-Choose the setup helper that matches your environment:
-
-**Local macOS / Linux** 
+### Installing the Native CLI 
 
 ```python
 import bloodmotion as bm
 
-bm.install()
+### Local PC (mac / Linux)
+bm.install() 
 print(bm.doctor())
+
+### Google Colab
+bm.setup_colab() 
 ```
-
-- installs the `bloodmotion` CLI binary only (assumes `ffmpeg` is installed separately, e.g. `brew install ffmpeg`)
-
-**Google Colab** 
-
-```python
-import bloodmotion as bm
-
-bm.setup_colab()
-```
-
-- wraps `bm.install()` and `bm.doctor()`, automatically adds `~/.local/bin` to the active session `PATH`, and installs `ffmpeg` via `apt-get` if missing.
 
 
 ## Quick Start
@@ -45,39 +33,26 @@ bm.setup_colab()
 ```python
 import bloodmotion as bm
 
-film = (
-    bm.Film(width=1920, height=1080, fps=60, accent="#FF5C70")
-    .add_scene(
-        eyebrow="01 / INTRO",
-        title="HTML to Video in Python",
-        subtitle="Zero browser, zero Puppeteer — deterministic 60fps rendering.",
-        duration=4.0,
-    )
-    .add_scene(
-        eyebrow="02 / WORKFLOW",
-        title="Check, Snapshot, Render",
-        subtitle="Validate layout & WCAG contrast before encoding.",
-        duration=4.0,
-        layout="left",
-    )
-)
+film = bm.Film()
+film.add_scene(title="HTML to Video in Python", subtitle="No Chrome, no GPU.")
+film.add_scene(title="Check, Snapshot, Render", subtitle="Deterministic GSAP motion.")
 
-film_dir = film.write("my_film")
-print(bm.check(film_dir))
-print(bm.snapshot(film_dir, review=True))
-print(bm.render(film_dir, output="hello_py.mp4", quality="high", fps=60))
+film.render("hello.mp4")
 ```
 
 <details>
-<summary>How this works (step-by-step)</summary>
+<summary>Defaults & optional QA workflow (<code>check</code>, <code>snapshot</code>)</summary>
 
-1. **Compose the film (`bm.Film`, `.add_scene`)**: Defines a `1920×1080`, `60fps` dark canvas with accent color `#FF5C70`, then chains two 4-second scenes (`0–4s` centered, `4–8s` left-aligned). Each `eyebrow`, `title`, and `subtitle` gets automatic staggered GSAP entrance and exit animations.
+- `bm.Film()` defaults to `1920×1080`, `30fps`, dark background (`#0B0D12`), accent (`#38BDF8`), and `4.0s` per scene.
+- `film.render()` automatically writes to a temporary folder and encodes `"film.mp4"` at `quality="standard"`.
+- To save the HTML folder and inspect before rendering:
 
-2. **Generate an offline folder (`film.write("my_film")`)**: Writes `my_film/index.html` (with a paused deterministic `window.__timelines = { main: tl }`) and copies the bundled local `gsap.min.js` so zero network requests are needed.
-
-3. **Validate & inspect (`bm.check`, `bm.snapshot`)**: Runs `bloodmotion check --json` to verify syntax, layout overflow, and WCAG contrast, then extracts beat/seam review contact sheets (`review-beats.jpg`, `review-seam-*.jpg`) before encoding.
-
-4. **Render (`bm.render`)**: Encodes `my_film/` to an 8-second `1080p60` MP4 (`hello_py.mp4`). Switch to `quality="draft"` for faster iteration while editing.
+```python
+film_dir = film.write("my_film")
+print(bm.check(film_dir))                 # Check layout & WCAG contrast
+print(bm.snapshot(film_dir, review=True)) # Extract beat/seam contact sheets
+bm.render(film_dir, output="hello.mp4", quality="high", fps=60)
+```
 
 </details>
 
