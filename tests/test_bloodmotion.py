@@ -146,6 +146,16 @@ class TestBloodmotion(unittest.TestCase):
             notice = video_html(gif, max_embed_mb=0.0)
             self.assertIn("Exceeds inline embed limit", notice)
 
+            # Batch template path renders all generated files in the output dir
+            out_dir = Path(tmp) / "batch_out"
+            out_dir.mkdir()
+            (out_dir / "q1.mp4").write_bytes(b"ftypmp42")
+            (out_dir / "q2.mp4").write_bytes(b"ftypmp42")
+            batch_html = video_html(out_dir / "{name}.mp4")
+            self.assertIn("q1.mp4", batch_html)
+            self.assertIn("q2.mp4", batch_html)
+            self.assertIn("data:video/mp4;base64,", batch_html)
+
 
 if __name__ == "__main__":
     unittest.main()

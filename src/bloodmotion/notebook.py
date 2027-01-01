@@ -94,6 +94,18 @@ def _extract_path(target: str | Path | Any) -> Path:
     return Path(target).expanduser().resolve()
 
 
+def _resolve_batch_outputs(template_path: Path) -> list[Path]:
+    """Find rendered files produced by a batch output template like out/{name}.mp4."""
+    parent = template_path.parent
+    if not parent.is_dir():
+        return []
+    suffix = template_path.suffix.lower() or ".mp4"
+    found = sorted(
+        p for p in parent.iterdir() if p.is_file() and p.suffix.lower() == suffix
+    )
+    return found
+
+
 def video_html(
     target: str | Path | Any,
     *,
@@ -105,6 +117,30 @@ def video_html(
 ) -> str:
     """Build a self-contained HTML ``<video>`` or ``<img>`` tag using a base64 data URI."""
     path = _extract_path(target)
+
+    # Batch render output template (e.g. out/{name}.mp4): render all generated files
+    if "{" in str(path) and not path.is_file():
+        batch_files = _resolve_batch_outputs(path)
+        if not batch_files:
+            return f"<pre>Rendered file not found: {html_lib.escape(str(path))}</pre>"
+        blocks: list[str] = []
+        for f in batch_files:
+            player = video_html(
+                f,
+                width=width,
+                autoplay=autoplay,
+                loop=loop,
+                muted=muted,
+                max_embed_mb=max_embed_mb,
+            )
+            blocks.append(
+                f'<div style="margin:0 0 16px 0;">'
+                f'<div style="font-family:monospace;font-size:13px;margin-bottom:6px;color:#94A3B8;">'
+                f'{html_lib.escape(f.name)}</div>'
+                f"{player}</div>"
+            )
+        return "<div>" + "".join(blocks) + "</div>"
+
     if not path.is_file():
         return f"<pre>Rendered file not found: {html_lib.escape(str(path))}</pre>"
 
