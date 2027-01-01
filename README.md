@@ -152,8 +152,6 @@ ax.tick_params(colors="#B0C0D6")
 Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically exports it as a crisp retina PNG and animates it into the scene:
 
 ```python
-import bloodmotion as bm
-
 (
     bm.Film(fps=60)
     .add_plot(fig, eyebrow="01 / METRICS", title="Quarterly Growth", duration=5.0)
@@ -165,14 +163,29 @@ import bloodmotion as bm
 ## Batch Rendering from `list[dict]` or `pandas.DataFrame`
 
 ```python
+from pathlib import Path
 import bloodmotion as bm
 
+# 1. Create a reusable template film with {{variable}} placeholders
+template_dir = (
+    bm.Film(fps=60)
+    .add_scene(
+        eyebrow="QUARTERLY REPORT",
+        title="{{title}}",
+        subtitle="Growth: {{delta}}",
+        duration=3.0,
+    )
+    .write("template_film")
+)
+
+# 2. Render one MP4 per row (accepts list[dict] or pandas.DataFrame)
 rows = [
     {"name": "q1", "title": "Q1 Summary", "delta": "+14.2%"},
     {"name": "q2", "title": "Q2 Summary", "delta": "+21.8%"},
 ]
 
-bm.render("template_film/", output="out/{name}.mp4", batch=rows, quality="high")
+Path("out").mkdir(exist_ok=True)
+bm.render(template_dir, output="out/{name}.mp4", batch=rows, quality="high")
 ```
 
 ## API Overview
