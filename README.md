@@ -1,14 +1,27 @@
-# bloodmotion (Python)
+# bloodmotion
+
+[![PyPI version](https://img.shields.io/pypi/v/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
+[![Python versions](https://img.shields.io/pypi/pyversions/bloodmotion.svg)](https://pypi.org/project/bloodmotion/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 A zero-dependency Python interface and fluent HTML/GSAP/`matplotlib` film builder for the [**bloodmotion**](https://github.com/bikinmotion/bloodmotion) HTML-to-Video CLI engine.
+
+Build deterministic 1080p60 MP4, WebM, MOV, or GIF videos directly from Python or Google Colab — **without Chrome, Puppeteer, or a GPU**.
 
 ## Installation
 
 ```bash
-pip install -e ~/Documents/bloodmotion-py
+pip install bloodmotion
 ```
 
-Install the native `bloodmotion` CLI binary if needed (macOS / Linux):
+Optional extras:
+
+```bash
+# With matplotlib plot support and pandas DataFrame batching
+pip install "bloodmotion[plots,batch]"
+```
+
+Install the native `bloodmotion` CLI binary (macOS / Linux):
 
 ```python
 import bloodmotion as bm
@@ -17,7 +30,7 @@ bm.install()
 print(bm.doctor())
 ```
 
-> Requires `ffmpeg` on `PATH` (e.g. `brew install ffmpeg` on macOS).
+> Requires `ffmpeg` on `PATH` (e.g. `brew install ffmpeg` on macOS, or `bm.setup_colab()` in Google Colab).
 
 ## Quick Start
 
@@ -46,6 +59,39 @@ print(bm.check(film_dir))
 print(bm.snapshot(film_dir, review=True))
 print(bm.render(film_dir, output="hello_py.mp4", quality="high", fps=60))
 ```
+
+## Google Colab Quick Start
+
+Run `!pip install -q bloodmotion` and `bm.setup_colab()` once per Colab runtime to install the native `bloodmotion` CLI, configure `PATH`, and ensure `ffmpeg` is available. Both `SnapshotResult` and `RenderResult` implement `_repr_html_()` so review sheets and MP4/GIF players render inline automatically:
+
+```python
+!pip install -q bloodmotion
+
+import bloodmotion as bm
+
+bm.setup_colab()
+
+film_dir = (
+    bm.Film(fps=60, accent="#FF5C70")
+    .add_scene(
+        "Hello Colab",
+        eyebrow="01 / DEMO",
+        subtitle="Rendered natively without Chrome or a GPU.",
+        duration=4.0,
+    )
+    .write("/content/my_film")
+)
+
+bm.snapshot(film_dir, review=True)  # Displays contact sheets inline
+```
+
+```python
+res = bm.render(film_dir, output="/content/demo.mp4", quality="high", fps=60)
+res            # Plays MP4 inline via base64 <video>
+res.download() # Triggers browser download in Colab
+```
+
+See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete notebook.
 
 ## Embedding `matplotlib` Figures
 
@@ -78,26 +124,14 @@ rows = [
 bm.render("template_film/", output="out/{name}.mp4", batch=rows, quality="high")
 ```
 
-## Google Colab Quick Start
+## API Overview
 
-Run `bm.setup_colab()` once per Colab runtime to install `bloodmotion`, configure `PATH`, and ensure `ffmpeg` is available. Both `SnapshotResult` and `RenderResult` implement `_repr_html_()` so snapshots and MP4/GIF players display inline automatically:
-
-```python
-import bloodmotion as bm
-
-bm.setup_colab()
-
-res = (
-    bm.Film(fps=60, accent="#FF5C70")
-    .add_scene("Hello Colab", eyebrow="01 / DEMO", subtitle="Rendered without Chrome or GPU", duration=4.0)
-    .render("/content/demo.mp4", quality="high")
-)
-
-res            # Plays MP4 inline via base64 <video>
-res.download() # Triggers browser download in Colab
-```
-
-See [examples/colab_quickstart.ipynb](examples/colab_quickstart.ipynb) for a complete Colab notebook.
+| Category | Functions / Classes |
+|---|---|
+| **Binary & Setup** | `find_bloodmotion()`, `available()`, `version()`, `doctor()`, `install()` |
+| **CLI Wrappers** | `check()`, `snapshot()`, `render()` |
+| **Film Builder** | `Film`, `Film.add_scene()`, `Film.add_plot()`, `Film.add_audio()`, `Film.write()` |
+| **Colab & Jupyter** | `setup_colab()`, `in_colab()`, `in_notebook()`, `display_video()`, `display_snapshots()`, `download()` |
 
 ## License
 
