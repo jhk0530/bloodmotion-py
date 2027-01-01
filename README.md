@@ -37,7 +37,7 @@ import bloodmotion as bm
 bm.setup_colab()
 ```
 
-— wraps `bm.install()` and `bm.doctor()`, automatically adds `~/.local/bin` to the active session `PATH`, and installs `ffmpeg` via `apt-get` if missing.
+- wraps `bm.install()` and `bm.doctor()`, automatically adds `~/.local/bin` to the active session `PATH`, and installs `ffmpeg` via `apt-get` if missing.
 
 
 ## Quick Start
@@ -78,7 +78,7 @@ print(bm.render(film_dir, output="hello_py.mp4", quality="high", fps=60))
 
 </details>
 
-## Google Colab Quick Start
+## Google Colab Quick Start [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jhk0530/bloodmotion-py/blob/main/examples/colab_quickstart.ipynb)
 
 Run `!pip install -q bloodmotion` and `bm.setup_colab()` once per Colab runtime to install the native `bloodmotion` CLI, configure `PATH`, and ensure `ffmpeg` is available. Both `SnapshotResult` and `RenderResult` implement `_repr_html_()` so review sheets and MP4/GIF players render inline automatically:
 
