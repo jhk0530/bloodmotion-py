@@ -178,7 +178,7 @@ template_dir = (
     .write("template_film")
 )
 
-# 2. Render one MP4 per row (accepts list[dict] or pandas.DataFrame)
+# 2. Render one MP4 per row from a list[dict] ...
 rows = [
     {"name": "q1", "title": "Q1 Summary", "delta": "+14.2%"},
     {"name": "q2", "title": "Q2 Summary", "delta": "+21.8%"},
@@ -186,6 +186,12 @@ rows = [
 
 Path("out").mkdir(exist_ok=True)
 bm.render(template_dir, output="out/{name}.mp4", batch=rows, quality="high")
+
+# ... or directly from a pandas DataFrame
+import pandas as pd
+
+df = pd.DataFrame(rows)
+bm.render(template_dir, output="out/{name}.mp4", batch=df, quality="high")
 ```
 
 ## API Overview
