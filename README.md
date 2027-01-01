@@ -49,9 +49,6 @@ film.render("hello.mp4")
 
 ![Quick Start preview](assets/hello.gif)
 
-*Full 1080p MP4: [assets/hello.mp4](assets/hello.mp4)*
-
-
 
 ## Embedding `matplotlib` Figures in a Film
 
@@ -65,10 +62,10 @@ Suppose you have a `matplotlib` figure like the one below and want to animate it
 ```python
 import matplotlib.pyplot as plt
 
-fig, ax = plt.subplots(figsize=(9, 4.5), facecolor="#111622")
+fig, ax = plt.subplots(figsize = (9, 4.5), facecolor = "#111622")
 ax.set_facecolor("#111622")
-ax.plot([1, 2, 3, 4, 5], [10, 18, 25, 39, 54], color="#38BDF8", linewidth=3)
-ax.tick_params(colors="#B0C0D6")
+ax.plot([1, 2, 3, 4, 5], [10, 18, 25, 39, 54], color = "#38BDF8", linewidth = 3)
+ax.tick_params(colors = "#B0C0D6")
 ```
 
 </details>
@@ -85,35 +82,21 @@ Pass the `Figure` directly to `Film.add_plot()` — `bloodmotion` automatically 
 )
 ```
 
-
 ## Batch Rendering from `list[dict]` or `pandas.DataFrame`
 
 ```python
 import pandas as pd
 import bloodmotion as bm
 
-# 1. Create a reusable template film with {{variable}} placeholders
-template_dir = (
-    bm.Film(fps=60)
-    .add_scene(
-        eyebrow="QUARTERLY REPORT",
-        title="{{title}}",
-        subtitle="Growth: {{delta}}",
-        duration=3.0,
-    )
-    .write("template_film")
-)
+film = bm.Film()
+film.add_scene(title="{{title}}", subtitle="Growth: {{delta}}")
 
-# 2. Render one MP4 per row directly into "out/" (auto-creates folder & uses `name` column)
 df = pd.DataFrame(
-    [
-        ("q1", "Q1 Summary", "+14.2%"),
-        ("q2", "Q2 Summary", "+21.8%"),
-    ],
+    [("q1", "Q1 Summary", "+14.2%"), ("q2", "Q2 Summary", "+21.8%")],
     columns=["name", "title", "delta"],
 )
 
-bm.render(template_dir, output="out", batch=df, quality="high")
+film.render("out", batch=df)
 # Produces: out/q1.mp4, out/q2.mp4, out/manifest.json
 ```
 
