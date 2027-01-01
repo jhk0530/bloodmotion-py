@@ -68,6 +68,7 @@ class TestBloodmotion(unittest.TestCase):
             self.assertIn("Hello &amp; World", html)
             self.assertIn("assets/scene-2.png", html)
             self.assertIn('data-volume="0.5"', html)
+            self.assertIn("window.__hfVariables", html)
             self.assertIn("window.__timelines = { main: tl };", html)
 
     def test_serialize_batch_dataframe_and_list(self) -> None:

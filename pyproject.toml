@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bloodmotion"
-version = "0.1.2"
+version = "0.1.3"
 description = "Python interface and fluent HTML/GSAP/matplotlib film builder for the bloodmotion HTML-to-Video engine."
 readme = "README.md"
 license = "MIT"

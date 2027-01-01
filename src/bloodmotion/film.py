@@ -504,6 +504,22 @@ html, body {{
 </div>
 <script src="gsap.min.js"></script>
 <script>
+(function() {{
+  const vars = window.__hfVariables || window.__vars || {{}};
+  const keys = Object.keys(vars);
+  if (!keys.length) return;
+  const root = document.getElementById('root');
+  if (!root) return;
+  root.querySelectorAll('.bm-eyebrow span:last-child, .bm-title, .bm-subtitle, .bm-body').forEach(function(el) {{
+    let text = el.innerHTML;
+    if (text.indexOf('{{{{') === -1) return;
+    for (let i = 0; i < keys.length; i++) {{
+      const k = keys[i];
+      text = text.split('{{{{' + k + '}}}}').join(String(vars[k]));
+    }}
+    el.innerHTML = text;
+  }});
+}})();
 const tl = gsap.timeline({{ paused: true }});
 {tl_js}
 window.__timelines = {{ {film.composition_id}: tl }};
